@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Spell - Браузерна Survival Action Гра</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Game Canvas -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Main Menu Overlay -->
+        <div id="main-menu" class="main-menu">
+            <div class="main-menu__backdrop">
+                <div class="main-menu__bg"></div>
+                <div class="main-menu__fog"></div>
+            </div>
+            <div class="main-menu__content">
+                <div class="main-menu__logo">
+                    <h1 id="main-title" data-i18n-key="title">Magic Spell</h1>
+                    <p id="main-tagline" data-i18n-key="tagline">Вступи у володіння стародавньої магії!</p>
+                </div>
+                <button id="play-button" class="primary-btn" data-i18n-key="play">Грати</button>
+            </div>
+            <button id="main-menu-settings-button" class="main-menu__settings-btn" data-i18n-title="settingsTooltip" title="Налаштування">⚙️</button>
+        </div>
+        
+        <!-- UI Overlay -->
+        <div id="ui-overlay">
+            <!-- Health Bar -->
+            <div id="health-container">
+                <div id="health-bar">
+                    <div id="health-fill"></div>
+                </div>
+                <span id="health-text">100/100</span>
+            </div>
+            
+            <!-- Stats -->
+            <div id="stats-container">
+                <div class="stat">
+                    <span class="stat-label" data-i18n-key="currencyLabel">Валюта:</span>
+                    <span id="currency-value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label" data-i18n-key="killedEnemiesLabel">Вбитих ворогів:</span>
+                    <span id="mission-currency-value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label" data-i18n-key="enemiesLabel">Живих ворогів:</span>
+                    <span id="enemy-count-value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label" data-i18n-key="weaponLabel">Зброя:</span>
+                    <span id="current-weapon-name" data-i18n-key="basicSpell">Базове закляття</span>
+                </div>
+            </div>
+            
+            <!-- Reward Notifications -->
+            <div id="reward-notifications"></div>
+        </div>
+        
+        <!-- Settings Menu (hidden by default) -->
+        <div id="settings-menu" class="hidden">
+            <div class="settings-content">
+                <h2 id="settings-title" data-i18n-key="settingsTitle">Налаштування</h2>
+
+                <div class="setting-group">
+                    <span id="sound-label" class="setting-label" data-i18n-key="soundLabel">Звук</span>
+                    <label class="toggle-option">
+                        <input type="checkbox" id="sound-toggle" checked>
+                        <span id="sound-toggle-label" data-i18n-key="soundOn">Увімкнути звук</span>
+                    </label>
+                </div>
+
+                <div class="setting-group">
+                    <label for="volume-slider" id="volume-label" class="setting-label" data-i18n-key="volumeLabel">Гучність</label>
+                    <input type="range" id="volume-slider" min="0" max="100" value="50">
+                    <span id="volume-value">50%</span>
+                </div>
+
+                <div class="setting-group">
+                    <span id="control-label" class="setting-label" data-i18n-key="controlsLabel">Керування</span>
+                    <label class="radio-option">
+                        <input type="radio" name="control-scheme" value="wasd" checked>
+                        <span id="control-wasd-label" data-i18n-key="controlsWasd">WASD</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="control-scheme" value="arrows">
+                        <span id="control-arrows-label" data-i18n-key="controlsArrows">Стрілки</span>
+                    </label>
+                </div>
+
+                <div class="setting-group">
+                    <label for="language-select" id="language-label" class="setting-label" data-i18n-key="languageLabel">Мова</label>
+                    <select id="language-select">
+                        <option id="language-option-uk" value="uk">Українська</option>
+                        <option id="language-option-en" value="en">English</option>
+                    </select>
+                </div>
+
+                <button id="settings-close" class="primary-btn" data-i18n-key="close">Закрити</button>
+                <button id="settings-main-menu" class="primary-btn" data-i18n-key="returnToMainMenu" style="margin-top: 10px;">Повернути на головне меню</button>
+            </div>
+        </div>
+        
+        <!-- Shop Button -->
+        <button id="shop-button" class="round-btn" data-i18n-title="shopTooltip" title="Магазин скінів">🛒</button>
+        
+        <!-- Achievements Button -->
+        <button id="achievements-button" class="round-btn" data-i18n-title="achievementsTooltip" title="Досягнення">
+            <img src="./assets/images/trof.png" alt="Achievements" style="width: 40px; height: 40px; object-fit: contain; image-rendering: pixelated;">
+        </button>
+        
+        <!-- Settings Button -->
+        <button id="settings-button" class="round-btn" data-i18n-title="settingsTooltip" title="Налаштування">⚙️</button>
+        
+        <!-- Skin Shop Menu -->
+        <div id="shop-menu" class="hidden">
+            <div class="shop-content">
+                <h2 data-i18n-key="shopTitle">Магазин вогню</h2>
+                <div class="shop-currency">
+                    <span data-i18n-key="coinsLabel">Монети:</span>
+                    <span id="shop-currency-value">0</span>
+                </div>
+                <div id="shop-message" class="shop-message hidden"></div>
+                <div id="skins-container"></div>
+                <button id="shop-close" data-i18n-key="close">Закрити</button>
+            </div>
+        </div>
+        
+        <!-- Achievements Menu -->
+        <div id="achievements-menu" class="hidden">
+            <div class="shop-content">
+                <h2 data-i18n-key="achievementsTitle">Досягнення</h2>
+                <div class="achievements-stats">
+                    <span><span data-i18n-key="totalKillsLabel">Всього вбито привидів:</span> <span id="total-kills-display">0</span></span>
+                </div>
+                <div id="achievements-container"></div>
+                <button id="achievements-close" data-i18n-key="close">Закрити</button>
+            </div>
+        </div>
+        
+        <!-- Level Menu (hidden by default) -->
+        <div id="level-menu" class="hidden">
+            <div class="level-menu-content">
+                <h1 id="level-menu-title" data-i18n-key="levelTitle">⚡ Magic Spell</h1>
+                <h2 id="level-menu-subtitle" data-i18n-key="levelSubtitle">Виберіть рівень</h2>
+                <div id="levels-container"></div>
+            </div>
+        </div>
+        
+        <!-- Reward Screen (hidden by default) -->
+        <div id="reward-screen" class="hidden">
+            <div class="reward-screen-content">
+                <h2 data-i18n-key="missionComplete">Місію завершено!</h2>
+                <p id="reward-level-name">Рівень 1</p>
+                <div class="reward-amount-container">
+                    <span class="reward-label" data-i18n-key="earnedLabel">Зароблено:</span>
+                    <span id="reward-amount" class="reward-amount">0</span>
+                    <span class="reward-currency">🪙</span>
+                </div>
+                <div id="reward-chest" class="reward-chest">
+                    <img src="./assets/images/chest.png" alt="Chest" class="chest-sprite" onerror="this.style.display='none'; this.parentElement.innerHTML='📦';">
+                </div>
+                <button id="reward-continue" data-i18n-key="continue">Продовжити</button>
+            </div>
+        </div>
+        
+        <!-- Game Over Screen (hidden by default) -->
+        <div id="game-over" class="hidden">
+            <div class="game-over-content">
+                <h2 class="game-over-title" data-i18n-key="gameOverTitle">Нічого страшного!</h2>
+                <p class="game-over-message" data-i18n-key="gameOverMessage">Спробуй ще раз!</p>
+                <button id="restart-button" class="game-over-button" data-i18n-key="tryAgain">Спробуй ще раз</button>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
+

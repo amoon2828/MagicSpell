@@ -1,0 +1,179 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Night sky gradient -->
+    <linearGradient id="nightGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="40%" stop-color="#0d1525"/>
+      <stop offset="100%" stop-color="#05080f"/>
+    </linearGradient>
+    
+    <!-- Floor gradient -->
+    <linearGradient id="floorGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1a1a"/>
+      <stop offset="50%" stop-color="#0f0f0f"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </linearGradient>
+    
+    <!-- Wall gradient -->
+    <linearGradient id="wallGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f1419"/>
+      <stop offset="100%" stop-color="#05080d"/>
+    </linearGradient>
+    
+    <!-- Torch glow -->
+    <radialGradient id="torchGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ff8c42" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#ff6b1a" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ff6b1a" stop-opacity="0"/>
+    </radialGradient>
+    
+    <!-- Mist gradient -->
+    <linearGradient id="mistGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a5b7a" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#6d7f9d" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#4a5b7a" stop-opacity="0.4"/>
+    </linearGradient>
+    
+    <!-- Rune glow -->
+    <radialGradient id="runeGlow" cx="0.5" cy="0.5" r="0.3">
+      <stop offset="0%" stop-color="#f5c542" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#f5c542" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  
+  <!-- Night sky background -->
+  <rect width="1920" height="1080" fill="url(#nightGradient)"/>
+  
+  <!-- Distant castle towers (silhouettes) -->
+  <g opacity="0.3" fill="#030609">
+    <path d="M100 1080 L150 400 L200 1080 Z"/>
+    <path d="M300 1080 L350 450 L400 1080 Z"/>
+    <path d="M500 1080 L550 380 L600 1080 Z"/>
+    <path d="M800 1080 L850 420 L900 1080 Z"/>
+    <path d="M1100 1080 L1150 460 L1200 1080 Z"/>
+    <path d="M1400 1080 L1450 400 L1500 1080 Z"/>
+    <path d="M1700 1080 L1750 440 L1800 1080 Z"/>
+  </g>
+  
+  <!-- Wall section (top 40%) -->
+  <rect x="0" y="0" width="1920" height="432" fill="url(#wallGradient)"/>
+  
+  <!-- Wall texture - stone blocks -->
+  <g stroke="#0a0d12" stroke-width="2" opacity="0.4">
+    <!-- Horizontal lines -->
+    <line x1="0" y1="108" x2="1920" y2="108"/>
+    <line x1="0" y1="216" x2="1920" y2="216"/>
+    <line x1="0" y1="324" x2="1920" y2="324"/>
+    <!-- Vertical lines -->
+    <line x1="240" y1="0" x2="240" y2="432"/>
+    <line x1="480" y1="0" x2="480" y2="432"/>
+    <line x1="720" y1="0" x2="720" y2="432"/>
+    <line x1="960" y1="0" x2="960" y2="432"/>
+    <line x1="1200" y1="0" x2="1200" y2="432"/>
+    <line x1="1440" y1="0" x2="1440" y2="432"/>
+    <line x1="1680" y1="0" x2="1680" y2="432"/>
+  </g>
+  
+  <!-- Wall niches for torches -->
+  <g fill="#080b0f">
+    <rect x="180" y="150" width="120" height="180" rx="8"/>
+    <rect x="420" y="150" width="120" height="180" rx="8"/>
+    <rect x="660" y="150" width="120" height="180" rx="8"/>
+    <rect x="900" y="150" width="120" height="180" rx="8"/>
+    <rect x="1140" y="150" width="120" height="180" rx="8"/>
+    <rect x="1380" y="150" width="120" height="180" rx="8"/>
+    <rect x="1620" y="150" width="120" height="180" rx="8"/>
+  </g>
+  
+  <!-- Torches with glow -->
+  <g>
+    <!-- Torch 1 -->
+    <circle cx="240" cy="240" r="80" fill="url(#torchGlow)"/>
+    <rect x="235" y="200" width="10" height="60" fill="#8b4513" rx="5"/>
+    <circle cx="240" cy="230" r="8" fill="#ff6b1a"/>
+    
+    <!-- Torch 2 -->
+    <circle cx="480" cy="240" r="80" fill="url(#torchGlow)"/>
+    <rect x="475" y="200" width="10" height="60" fill="#8b4513" rx="5"/>
+    <circle cx="480" cy="230" r="8" fill="#ff6b1a"/>
+    
+    <!-- Torch 3 -->
+    <circle cx="720" cy="240" r="80" fill="url(#torchGlow)"/>
+    <rect x="715" y="200" width="10" height="60" fill="#8b4513" rx="5"/>
+    <circle cx="720" cy="230" r="8" fill="#ff6b1a"/>
+    
+    <!-- Torch 4 -->
+    <circle cx="960" cy="240" r="80" fill="url(#torchGlow)"/>
+    <rect x="955" y="200" width="10" height="60" fill="#8b4513" rx="5"/>
+    <circle cx="960" cy="230" r="8" fill="#ff6b1a"/>
+    
+    <!-- Torch 5 -->
+    <circle cx="1200" cy="240" r="80" fill="url(#torchGlow)"/>
+    <rect x="1195" y="200" width="10" height="60" fill="#8b4513" rx="5"/>
+    <circle cx="1200" cy="230" r="8" fill="#ff6b1a"/>
+    
+    <!-- Torch 6 -->
+    <circle cx="1440" cy="240" r="80" fill="url(#torchGlow)"/>
+    <rect x="1435" y="200" width="10" height="60" fill="#8b4513" rx="5"/>
+    <circle cx="1440" cy="230" r="8" fill="#ff6b1a"/>
+    
+    <!-- Torch 7 -->
+    <circle cx="1680" cy="240" r="80" fill="url(#torchGlow)"/>
+    <rect x="1675" y="200" width="10" height="60" fill="#8b4513" rx="5"/>
+    <circle cx="1680" cy="230" r="8" fill="#ff6b1a"/>
+  </g>
+  
+  <!-- Floor section (bottom 60%) -->
+  <rect x="0" y="432" width="1920" height="648" fill="url(#floorGradient)"/>
+  
+  <!-- Floor tiles with cracks -->
+  <g stroke="#2a2a2a" stroke-width="1" opacity="0.6">
+    <!-- Horizontal grid lines -->
+    <line x1="0" y1="540" x2="1920" y2="540"/>
+    <line x1="0" y1="648" x2="1920" y2="648"/>
+    <line x1="0" y1="756" x2="1920" y2="756"/>
+    <line x1="0" y1="864" x2="1920" y2="864"/>
+    <line x1="0" y1="972" x2="1920" y2="972"/>
+    <!-- Vertical grid lines -->
+    <line x1="192" y1="432" x2="192" y2="1080"/>
+    <line x1="384" y1="432" x2="384" y2="1080"/>
+    <line x1="576" y1="432" x2="576" y2="1080"/>
+    <line x1="768" y1="432" x2="768" y2="1080"/>
+    <line x1="960" y1="432" x2="960" y2="1080"/>
+    <line x1="1152" y1="432" x2="1152" y2="1080"/>
+    <line x1="1344" y1="432" x2="1344" y2="1080"/>
+    <line x1="1536" y1="432" x2="1536" y2="1080"/>
+    <line x1="1728" y1="432" x2="1728" y2="1080"/>
+  </g>
+  
+  <!-- Cracks on floor tiles -->
+  <g stroke="#3a3a3a" stroke-width="1.5" fill="none" opacity="0.4">
+    <path d="M 100 500 Q 150 520, 200 540 T 300 560"/>
+    <path d="M 500 600 Q 550 620, 600 640 T 700 660"/>
+    <path d="M 900 700 Q 950 720, 1000 740 T 1100 760"/>
+    <path d="M 1300 800 Q 1350 820, 1400 840 T 1500 860"/>
+    <path d="M 1700 900 Q 1750 920, 1800 940 T 1900 960"/>
+  </g>
+  
+  <!-- Magical runes on floor (glowing) -->
+  <g>
+    <circle cx="300" cy="700" r="25" fill="url(#runeGlow)"/>
+    <text x="300" y="710" font-family="serif" font-size="20" fill="#f5c542" text-anchor="middle" opacity="0.8">ᚠ</text>
+    
+    <circle cx="800" cy="850" r="25" fill="url(#runeGlow)"/>
+    <text x="800" y="860" font-family="serif" font-size="20" fill="#f5c542" text-anchor="middle" opacity="0.8">ᚦ</text>
+    
+    <circle cx="1200" cy="750" r="25" fill="url(#runeGlow)"/>
+    <text x="1200" y="760" font-family="serif" font-size="20" fill="#f5c542" text-anchor="middle" opacity="0.8">ᚨ</text>
+    
+    <circle cx="1600" cy="900" r="25" fill="url(#runeGlow)"/>
+    <text x="1600" y="910" font-family="serif" font-size="20" fill="#f5c542" text-anchor="middle" opacity="0.8">ᚱ</text>
+  </g>
+  
+  <!-- Mist effect near floor -->
+  <rect x="0" y="800" width="1920" height="280" fill="url(#mistGradient)"/>
+  
+  <!-- Wall-floor transition line -->
+  <line x1="0" y1="432" x2="1920" y2="432" stroke="#1a1f26" stroke-width="3"/>
+</svg>
+
